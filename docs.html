@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Документы — Мне можно</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF6F0;          /* светлый кремовый */
+      --card: #FFFFFF;        /* карточка */
+      --text: #2F3134;        /* графит */
+      --muted: #6E7075;       /* приглушённый серый */
+      --raspberry: #B83A5E;   /* малиновый акцент */
+      --pistachio: #7F9A65;   /* фисташковый акцент */
+      --border: #E8DFD3;      /* мягкая рамка */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px 64px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flame {
+      color: var(--raspberry);
+      font-size: 22px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Навигация по документам */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--raspberry);
+      color: var(--raspberry);
+    }
+
+    .tab-btn.active {
+      background-color: var(--raspberry);
+      border-color: var(--raspberry);
+      color: #FFFFFF;
+    }
+
+    /* Карточка документа */
+    .doc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 8px 24px rgba(47, 49, 52, 0.04);
+      display: none;
+    }
+
+    .doc-card.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--pistachio);
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--raspberry);
+      margin: 22px 0 8px;
+    }
+
+    p {
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      margin: 8px 0 14px 20px;
+      font-size: 15px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .doc-card a {
+      color: var(--raspberry);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--raspberry);
+    }
+
+    .requisites {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background-color: #F6F8F2;
+      border-left: 3px solid var(--pistachio);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .requisites p {
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .requisites p:last-child {
+      margin-bottom: 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--raspberry);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--raspberry);
+    }
+
+    @media (max-width: 600px) {
+      .doc-card {
+        padding: 24px 18px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .tab-btn {
+        font-size: 13px;
+        padding: 8px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <span class="flame">✦</span> Мне можно
+      </div>
+      <div class="subtitle">Правовая информация и документы</div>
+    </header>
+
+    <nav class="tabs" aria-label="Выбор документа">
+      <button class="tab-btn active" data-tab="policy">Политика конфиденциальности</button>
+      <button class="tab-btn" data-tab="consent">Согласие на обработку ПДн</button>
+      <button class="tab-btn" data-tab="offer">Публичная оферта</button>
+    </nav>
+
+    <!-- 1. Политика конфиденциальности -->
+    <section id="policy" class="doc-card active">
+      <h1>Политика в отношении обработки персональных данных</h1>
+
+      <h2>1. Общие положения</h2>
+      <p>Настоящая политика составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки и меры по обеспечению безопасности персональных данных, предпринимаемые самозанятой (плательщиком НПД) <strong>Пронякиной Екатериной Александровной</strong>, ИНН <strong>631805000032</strong> (далее — Оператор).</p>
+
+      <h2>2. Какие данные обрабатывает Оператор</h2>
+      <p>Оператор может обрабатывать следующие персональные данные, предоставленные пользователем добровольно при оформлении заказа, консультации или заполнении форм обратной связи:</p>
+      <ul>
+        <li>фамилия, имя, отчество;</li>
+        <li>номер телефона;</li>
+        <li>адрес электронной почты;</li>
+        <li>никнейм / ссылка на профиль в мессенджере или социальной сети;</li>
+        <li>адрес доставки товара.</li>
+      </ul>
+
+      <h2>3. Цели обработки персональных данных</h2>
+      <ul>
+        <li>Приём, оформление, исполнение и доставка заказов на товары ручной работы (ароматические и декоративные свечи, аксессуары и сопутствующие товары).</li>
+        <li>Связь с покупателем для уточнения деталей заказа, консультации по ассортименту и подбору ароматов.</li>
+        <li>Формирование и направление чека в соответствии с ФЗ № 422-ФЗ «О проведении эксперимента по установлению специального налогового режима „Налог на профессиональный доход“».</li>
+        <li>Выполнение требований законодательства РФ.</li>
+      </ul>
+
+      <h2>4. Правовые основания и порядок обработки</h2>
+      <p>Обработка персональных данных осуществляется с согласия субъекта персональных данных, выраженного путём проставления отметки (галочки) в соответствующей форме, а также для заключения и исполнения договора купли-продажи.</p>
+      <p>Хранение персональных данных граждан РФ осуществляется на территории Российской Федерации. Оператор не передаёт персональные данные третьим лицам, за исключением служб доставки (СДЭК, Почта России, курьерские сервисы) и платёжных сервисов исключительно в объёме, необходимом для исполнения заказа.</p>
+
+      <h2>5. Сроки обработки и отзыв согласия</h2>
+      <p>Персональные данные обрабатываются до достижения целей обработки либо до момента отзыва согласия пользователем. Пользователь может в любой момент отозвать
