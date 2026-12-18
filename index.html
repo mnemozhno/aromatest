@@ -37,7 +37,7 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 24px;
-    padding: 24px 24px 28px;
+    padding: 24px 24px 24px;
     box-shadow: 0 10px 30px rgba(38, 37, 35, 0.05);
     transition: max-width 0.25s ease;
   }
@@ -315,6 +315,31 @@
     flex-direction: column;
   }
 
+  .legal-footer {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 12px;
+  }
+
+  .legal-footer a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--border);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .legal-footer a:hover {
+    color: var(--raspberry);
+    border-color: var(--raspberry);
+  }
+
   .hidden { display: none; }
 
   @media (min-width: 768px) {
@@ -323,7 +348,7 @@
     }
     .container {
       max-width: 760px;
-      padding: 40px 44px;
+      padding: 40px 44px 32px;
       border-radius: 28px;
     }
     .logo-wrap {
@@ -443,6 +468,12 @@
     </div>
 
     <button class="btn-secondary" onclick="restartQuiz()">Пройти тест заново</button>
+  </div>
+
+  <div class="legal-footer">
+    <a href="docs.html#policy">Политика конфиденциальности</a>
+    <a href="docs.html#consent">Согласие на обработку ПДн</a>
+    <a href="docs.html#offer">Оферта</a>
   </div>
 </div>
 
